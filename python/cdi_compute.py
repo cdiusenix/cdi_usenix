@@ -15,6 +15,12 @@ import argparse, math, sys
 from dataclasses import dataclass, field
 from typing import List
 
+# Print Greek parameter labels correctly on any console (e.g. Windows cp1252).
+try:
+    sys.stdout.reconfigure(encoding="utf-8")
+except Exception:
+    pass
+
 
 # ---------------------------------------------------------------------------
 # Data model

@@ -13,7 +13,14 @@ Requires: matplotlib, numpy
 """
 import argparse
 import math
+import sys
 import numpy as np
+
+# Print unicode labels correctly on any console (e.g. Windows cp1252).
+try:
+    sys.stdout.reconfigure(encoding="utf-8")
+except Exception:
+    pass
 
 try:
     import matplotlib
@@ -29,15 +36,15 @@ from cdi_compute import SYSTEMS, H_V, cdi_capacity, POC_BASELINE, POC_MITIGATED
 
 
 # ---------------------------------------------------------------------------
-# Figure 7: CDI capacity bounds (best/worst) across 11 systems
+# Figure 5: CDI capacity bounds (best/worst) across 11 systems
 # ---------------------------------------------------------------------------
 
-def plot_capacity_bounds(outfile="fig7_cdi_bounds.pdf"):
+def plot_capacity_bounds(outfile="fig_cdi_bounds.pdf"):
     names = list(SYSTEMS)
     best  = [cdi_capacity([SYSTEMS[n]], j=0) for n in names]
     worst = [cdi_capacity([SYSTEMS[n]], j=3) for n in names]
 
-    print("\n--- Figure 7 data ---")
+    print("\n--- Figure 5 data (capacity bounds) ---")
     for n, b, w in zip(names, best, worst):
         print(f"  {n:<14}  best={b:.4f}  worst={w:.4f}")
 
@@ -180,7 +187,7 @@ def load_exp1_csv(path):
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Reproduce CDI figures (Fig 7, phase transition, capacity map)")
+        description="Reproduce CDI figures (Fig 5 capacity bounds, Fig 7 phase transition, capacity map)")
     parser.add_argument("--exp1",   metavar="CSV",
                         help="Experiment 1 CSV with columns: cdi_ratio,tpr[,fnr,sd]")
     parser.add_argument("--cdimap", action="store_true",
